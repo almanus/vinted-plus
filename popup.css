@@ -1,0 +1,152 @@
+/* Colours, type and spacing taken from vinted.at (V-Inter, #007782 teal,
+   #15191a headings, #5a6566 body text, 6px radius, 44px buttons). */
+:root {
+  --teal: #007782;
+  --teal-hover: #006570;
+  --teal-soft: rgba(0, 119, 130, .08);
+  --text: #15191a;
+  --text-2: #5a6566;
+  --text-3: #8a9394;
+  --line: rgba(21, 25, 26, .08);
+  --border: #b6bebf;
+  --bg: #ffffff;
+  --bg-2: #f3f5f5;
+  --danger: #c9302c;
+}
+body.dark {
+  --teal: #12a3ad;
+  --teal-hover: #2bb5bf;
+  --teal-soft: rgba(18, 163, 173, .14);
+  --text: #eceeee;
+  --text-2: #a8b0b1;
+  --text-3: #7c8586;
+  --line: rgba(255, 255, 255, .09);
+  --border: #4a5253;
+  --bg: #161a1b;
+  --bg-2: #202526;
+  --danger: #ff6b66;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 380px; min-height: 420px;
+  background: var(--bg); color: var(--text-2);
+  font: 400 14px/20px V-Inter, Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body.full { width: auto; background: var(--bg-2); }
+body.full .shell {
+  max-width: 640px; margin: 32px auto; background: var(--bg);
+  border-radius: 6px; box-shadow: 0 1px 4px rgba(21, 25, 26, .08); overflow: hidden;
+}
+body.full #expand { display: none; }
+
+/* ---- header + tabs ------------------------------------------------------ */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--teal); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -.2px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--text-2); cursor: pointer;
+}
+.icon-btn:hover { background: var(--bg-2); color: var(--text); }
+.icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.icon-btn.danger:hover { color: var(--danger); }
+
+.tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 8px; }
+.tab {
+  position: relative; flex: 1; height: 48px; padding: 0 8px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--text-2); white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--teal); }
+.tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--teal); border-radius: 2px; }
+.tab .count {
+  display: inline-block; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px;
+  border-radius: 9px; background: var(--teal); color: #fff; font-size: 11px; line-height: 18px; text-align: center;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ---- cells (Vinted's list rows) ----------------------------------------- */
+.section-title {
+  padding: 20px 16px 8px; font-size: 13px; line-height: 16px; font-weight: 500;
+  color: var(--text-3); text-transform: none;
+}
+.cell {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+}
+.cell.link { cursor: pointer; }
+.cell.link:hover { background: var(--bg-2); }
+.cell .body { flex: 1; min-width: 0; }
+.cell .title {
+  color: var(--text); font-size: 16px; line-height: 22px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cell .sub { color: var(--text-2); font-size: 13px; line-height: 18px; margin-top: 2px; }
+.cell .sub.error { color: var(--danger); }
+.cell .price { color: var(--text); font-weight: 500; }
+.thumb {
+  flex: none; width: 48px; height: 48px; border-radius: 4px; object-fit: cover; background: var(--bg-2);
+}
+input.rename {
+  width: 100%; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none;
+  font: inherit; font-size: 16px; line-height: 22px; color: var(--text); outline: none;
+}
+input.rename:hover { border-bottom-color: var(--line); }
+input.rename:focus { border-bottom-color: var(--teal); }
+
+/* ---- switch (Vinted toggle) ------------------------------------------------ */
+.switch { position: relative; flex: none; width: 40px; height: 24px; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 12px; background: var(--border); transition: background .15s ease;
+}
+.switch span::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .15s ease;
+}
+.switch input:checked + span { background: var(--teal); }
+.switch input:checked + span::after { transform: translateX(16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ---- form fields --------------------------------------------------------- */
+.field { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.field label { display: block; color: var(--text); font-size: 16px; line-height: 22px; margin-bottom: 8px; }
+.field .hint { color: var(--text-2); font-size: 13px; line-height: 18px; margin-top: 6px; }
+.field .hint a { color: var(--teal); }
+.input, select.input {
+  width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 14px; outline: none;
+}
+.input:focus { border-color: var(--teal); }
+
+/* ---- buttons ----------------------------------------------------------- */
+.actions { display: flex; gap: 8px; padding: 16px; }
+.btn {
+  flex: 1; height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 500; line-height: 22px; white-space: nowrap;
+}
+.btn.primary { border: 1px solid var(--teal); background: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+.btn.outlined { border: 1px solid var(--text-2); background: none; color: var(--text-2); }
+.btn.outlined:hover { color: var(--text); border-color: var(--text); }
+.btn:disabled { opacity: .6; cursor: default; }
+.text-btn {
+  flex: none; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--teal);
+}
+.text-btn:hover { text-decoration: underline; }
+
+.empty { padding: 40px 32px; text-align: center; color: var(--text-2); }
+.empty .big { font-size: 16px; line-height: 22px; color: var(--text); font-weight: 500; margin-bottom: 6px; }
+.status { padding: 0 16px 16px; color: var(--text-2); font-size: 13px; }
+.status.ok { color: var(--teal); }
+.status.err { color: var(--danger); }
+.foot { padding: 16px; color: var(--text-3); font-size: 12px; text-align: center; }

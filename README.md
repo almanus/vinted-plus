@@ -1,0 +1,70 @@
+# Vinted Plus
+
+A Chrome extension (Manifest V3) that adds quality-of-life features to Vinted.
+
+## Features
+
+- **Dark mode** for Vinted pages.
+- **Seller ratings** shown under every listing in search results.
+- **Hide listings** you don't want: an X on each listing, plus a "hide" button on item pages.
+- **New-item alerts** for your searches: a "notify me" button next to "Save search". A background
+  check runs on a timer and alerts you with a Chrome notification and/or a Discord webhook, even
+  with no Vinted tab open.
+- **Location and upload-time filters** added to Vinted's own filter bar ("Standort", "Hochgeladen").
+- A **Vinted Plus menu** in the site header and a settings page (click the extension icon).
+- German and English UI, chosen from the page language.
+
+Works on all 23 Vinted country sites (vinted.at, .de, .fr, .co.uk, .com, .it, .nl, .pl and more).
+
+## Install
+
+### From a release (recommended)
+
+1. Download `vinted-plus-extension-vX.Y.Z.zip` from the [Releases](../../releases) page and unzip it.
+2. Open `chrome://extensions` in Chrome (or any Chromium browser).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and pick the unzipped folder.
+5. Open Vinted. The extension is active straight away.
+
+### From source
+
+Clone this repo and load the folder with **Load unpacked** as above. There is no build step.
+
+## How it works / privacy
+
+- Everything is stored in your browser (`chrome.storage`). There is no server and no account.
+- The extension reads public Vinted API endpoints on the site you are on (user profiles for
+  ratings and location, a seller's items for upload times).
+- City coordinates for the location filter come from the [Open-Meteo](https://open-meteo.com/)
+  geocoding API.
+- Discord alerts are only sent if you enter your own webhook URL.
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| `storage` | Save your settings and hidden listings |
+| `alarms` | Run the new-item check on a timer |
+| `notifications` | Show new-item alerts |
+| Vinted hosts | Run on Vinted and read its API |
+| `discord.com` | Send alerts to your own webhook |
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `manifest.json` | Extension manifest |
+| `content.js`, `content.css` | Dark mode, ratings, hide buttons, notify button |
+| `filters.js` | Location and upload-time filters |
+| `background.js` | Timer-based search checks and alerts |
+| `popup.html`, `popup.js`, `popup.css` | Settings page |
+| `shared.js`, `page-hook.js` | Shared helpers and page-context hook |
+| `lib/` | [Leaflet](https://leafletjs.com/) (BSD-2-Clause) |
+
+## Disclaimer
+
+Unofficial project, not affiliated with or endorsed by Vinted. Use at your own risk.
+
+## License
+
+[MIT](LICENSE)

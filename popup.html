@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinted Plus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <span class="brand">Vinted Plus</span>
+      <button type="button" class="icon-btn" id="expand" title="">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1.75A.75.75 0 0 1 10.25 1h4a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V3.56L9.78 7.28a.75.75 0 1 1-1.06-1.06l3.72-3.72h-2.19a.75.75 0 0 1-.75-.75ZM1.75 9a.75.75 0 0 1 .75.75v2.69l3.72-3.72a.75.75 0 1 1 1.06 1.06L3.56 13.5h2.19a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75v-4A.75.75 0 0 1 1.75 9Z"/></svg>
+      </button>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab" data-tab="alerts"></button>
+      <button type="button" class="tab" data-tab="hidden"></button>
+      <button type="button" class="tab" data-tab="settings"></button>
+    </nav>
+    <main>
+      <section id="alerts" class="panel"></section>
+      <section id="hidden" class="panel"></section>
+      <section id="settings" class="panel"></section>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
