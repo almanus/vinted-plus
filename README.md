@@ -15,6 +15,10 @@ A Chrome extension (Manifest V3) that adds quality-of-life features to Vinted.
 - German and English UI, chosen from the page language.
 
 Works on all 23 Vinted country sites (vinted.at, .de, .fr, .co.uk, .com, .it, .nl, .pl and more).
+- **Reverse image search:** right-click any photo and pick *Bild-Rückwärtssuche* → Google Lens,
+  Bing, Yandex, TinEye, or all at once. Works even where the photo sits under an overlay or link.
+- **Update check:** the extension checks this repo's latest GitHub release on browser start, every
+  6 hours and whenever you open the popup, and shows a banner when a newer version is out.
 
 ## Install
 
@@ -29,6 +33,21 @@ Works on all 23 Vinted country sites (vinted.at, .de, .fr, .co.uk, .com, .it, .n
 ### From source
 
 Clone this repo and load the folder with **Load unpacked** as above. There is no build step.
+
+## Updates
+
+The popup shows your version and an **Update available** banner when a newer release exists.
+
+For **one-click and automatic updates**, double-click **`Auto-Update installieren.command`** in the
+extension folder once (if macOS blocks it: right-click → Open), then reload the extension in
+`chrome://extensions`. It registers a small helper (`updater/host.sh`) with Chrome, Brave, Edge,
+Arc, Vivaldi, Chromium and Opera. After that, new releases install themselves (toggle
+*Auto-Update* in the popup footer), or click **Jetzt aktualisieren** in the banner. The helper only
+downloads this repo's own release zip (or runs `git pull` in a git checkout), copies it over the
+extension folder and reloads the extension. Don't move the folder afterwards, or run the script
+again. To remove it: `"./Auto-Update installieren.command" --uninstall`.
+
+macOS only for now. On other systems, download the new zip and replace the folder by hand.
 
 ## How it works / privacy
 
@@ -48,6 +67,8 @@ Clone this repo and load the folder with **Load unpacked** as above. There is no
 | `notifications` | Show new-item alerts |
 | Vinted hosts | Run on Vinted and read its API |
 | `discord.com` | Send alerts to your own webhook |
+| `contextMenus` | The right-click reverse image search menu |
+| `nativeMessaging` | Talk to the optional auto-update helper |
 
 ## Files
 
@@ -59,6 +80,9 @@ Clone this repo and load the folder with **Load unpacked** as above. There is no
 | `background.js` | Timer-based search checks and alerts |
 | `popup.html`, `popup.js`, `popup.css` | Settings page |
 | `shared.js`, `page-hook.js` | Shared helpers and page-context hook |
+| `reverse-image.js`, `plus-bg.js` | Reverse image search; update check and auto-update |
+| `update-banner.js` | Update banner and version footer in the popup |
+| `updater/host.sh`, `Auto-Update installieren.command` | Optional auto-update helper and its installer (macOS) |
 | `lib/` | [Leaflet](https://leafletjs.com/) (BSD-2-Clause) |
 
 ## Disclaimer

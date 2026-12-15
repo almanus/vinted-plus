@@ -1,6 +1,6 @@
 // Background worker: checks watched searches on a timer and sends alerts
 // (Chrome notification and/or Discord webhook), even with no Vinted tab open.
-importScripts('shared.js');
+importScripts('shared.js', 'plus-bg.js');
 
 const ALARM = 'vpl-check';
 const MAX_SEEN = 600;

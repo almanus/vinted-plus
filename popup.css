@@ -150,3 +150,5 @@ input.rename:focus { border-bottom-color: var(--teal); }
 .status.ok { color: var(--teal); }
 .status.err { color: var(--danger); }
 .foot { padding: 16px; color: var(--text-3); font-size: 12px; text-align: center; }
+
+body { --plus-accent: var(--teal); }

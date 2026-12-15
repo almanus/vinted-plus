@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Vinted Plus",
-  "version": "3.3.0",
-  "description": "Dark mode, seller ratings on every listing, hide listings you don't want, and new-item alerts for your searches.",
+  "version": "3.4.0",
+  "description": "Dark mode, seller ratings on every listing, hide listings you don't want, new-item alerts, right-click reverse image search and auto-updates from GitHub.",
+  "homepage_url": "https://github.com/almanus/vinted-plus",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",
@@ -27,7 +28,9 @@
   "permissions": [
     "storage",
     "alarms",
-    "notifications"
+    "notifications",
+    "contextMenus",
+    "nativeMessaging"
   ],
   "host_permissions": [
     "https://www.vinted.at/*",
@@ -127,6 +130,37 @@
         "content.css"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.vinted.at/*",
+        "https://www.vinted.be/*",
+        "https://www.vinted.co.uk/*",
+        "https://www.vinted.com/*",
+        "https://www.vinted.cz/*",
+        "https://www.vinted.de/*",
+        "https://www.vinted.dk/*",
+        "https://www.vinted.es/*",
+        "https://www.vinted.fi/*",
+        "https://www.vinted.fr/*",
+        "https://www.vinted.gr/*",
+        "https://www.vinted.hr/*",
+        "https://www.vinted.hu/*",
+        "https://www.vinted.ie/*",
+        "https://www.vinted.it/*",
+        "https://www.vinted.lt/*",
+        "https://www.vinted.lu/*",
+        "https://www.vinted.nl/*",
+        "https://www.vinted.pl/*",
+        "https://www.vinted.pt/*",
+        "https://www.vinted.ro/*",
+        "https://www.vinted.se/*",
+        "https://www.vinted.sk/*"
+      ],
+      "js": [
+        "reverse-image.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
