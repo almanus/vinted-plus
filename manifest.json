@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Vinted Plus",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Dark mode, seller ratings on every listing, hide listings you don't want, new-item alerts, right-click reverse image search and auto-updates from GitHub.",
   "homepage_url": "https://github.com/almanus/vinted-plus",
   "icons": {
@@ -59,6 +59,9 @@
     "https://*.vinted.net/*",
     "https://discord.com/*",
     "https://discordapp.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
   ],
   "content_scripts": [
     {

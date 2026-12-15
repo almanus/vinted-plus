@@ -15,6 +15,7 @@ A Chrome extension (Manifest V3) that adds quality-of-life features to Vinted.
 - German and English UI, chosen from the page language.
 
 Works on all 23 Vinted country sites (vinted.at, .de, .fr, .co.uk, .com, .it, .nl, .pl and more).
+- **Search any image on Vinted:** right-click an image on *any* website (e.g. a QC gallery) → *Bild auf Vinted suchen*. The extension opens Vinted and puts the image into Vinted's own *Bildersuche* for you. The first time, Chrome asks to let the extension read images on all sites (needed to download the picture); if you decline, it falls back to Google Lens limited to Vinted.
 - **Reverse image search:** right-click any photo and pick *Bild-Rückwärtssuche* → Google Lens,
   Bing, Yandex, TinEye, or all at once. Works even where the photo sits under an overlay or link.
 - **Update check:** the extension checks this repo's latest GitHub release on browser start, every
@@ -47,7 +48,7 @@ downloads this repo's own release zip (or runs `git pull` in a git checkout), co
 extension folder and reloads the extension. Don't move the folder afterwards, or run the script
 again. To remove it: `"./Auto-Update installieren.command" --uninstall`.
 
-macOS only for now. On other systems, download the new zip and replace the folder by hand.
+On **Windows**, double-click **`Install Auto-Update (Windows).bat`** instead (no admin rights needed; it registers the helper for Chrome, Edge, Brave and Chromium). To remove it: run that file with `-Uninstall`. On Linux, download the new zip and replace the folder by hand.
 
 ## How it works / privacy
 
@@ -69,6 +70,7 @@ macOS only for now. On other systems, download the new zip and replace the folde
 | `discord.com` | Send alerts to your own webhook |
 | `contextMenus` | The right-click reverse image search menu |
 | `nativeMessaging` | Talk to the optional auto-update helper |
+| All sites (optional, asked on first use) | Download the image you right-clicked for *Bild auf Vinted suchen* |
 
 ## Files
 
@@ -82,7 +84,7 @@ macOS only for now. On other systems, download the new zip and replace the folde
 | `shared.js`, `page-hook.js` | Shared helpers and page-context hook |
 | `reverse-image.js`, `plus-bg.js` | Reverse image search; update check and auto-update |
 | `update-banner.js` | Update banner and version footer in the popup |
-| `updater/host.sh`, `Auto-Update installieren.command` | Optional auto-update helper and its installer (macOS) |
+| `updater/`, `Auto-Update installieren.command`, `Install Auto-Update (Windows).bat` | Optional auto-update helper and its installers (macOS, Windows) |
 | `lib/` | [Leaflet](https://leafletjs.com/) (BSD-2-Clause) |
 
 ## Disclaimer
